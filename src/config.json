@@ -1,0 +1,17 @@
+{
+  "name": "Burhan",
+  "languages": [
+    "en",
+    "ar",
+    "de"
+  ],
+  "notFoundPage": "about",
+  "siteUrl": "",
+  "appId": "app.burhan.mobile",
+  "desktopAppId": "app.burhan.desktop",
+  "version": "1.0.0",
+  "assetVersionPin": {
+    "version": "ee65129a43",
+    "forAssets": "ba00060c93"
+  }
+}

@@ -1,0 +1,57 @@
+<!--
+title: المختبر · برهان
+description: أربع تجارب صغيرة، لتصل البراهين إلى أكثر من عقلك.
+bodyClass: page-lab labpage
+scripts: lab
+-->
+<main id="main" tabindex="-1">
+<section class="phero"><div class="wrap"><div class="kicker">لا تكتفِ بالقراءة. اشعُر بها.</div><h1>المختبر</h1><p class="lead">أربع تجارب صغيرة، لتصل البراهين إلى أكثر من عقلك.</p></div></section>
+<section class="sec tight"><div class="wrap narrow2 labgrid">
+
+<article class="widget reveal" id="w-scale">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><h2>من بروتون إلى حافة كل شيء</h2><p>تنقّل عبر 42 رتبةً من الأحجام. كل درجة أكبر عشر مرّات.</p></div></div>
+  <div class="scale-stage"><canvas id="scaleCanvas" aria-hidden="true"></canvas></div>
+  <div class="scale-read"><div class="scale-exp" id="scaleExp">10<sup>0</sup> <small>m</small></div><div class="scale-name"><span id="scaleName"></span><small id="scaleDesc"></small></div></div>
+  <input type="range" id="scaleRange" min="-15" max="27" step="0.01" value="0" aria-label="مستوى التكبير">
+  <div class="row-btns"><button type="button" class="btn btn-gold sm" id="scalePlay"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.500v15l12-7.500z"/></svg><span>تشغيل</span></button><button type="button" class="btn btn-ghost sm" id="scaleHuman">العودة إلى حجم الإنسان</button></div>
+  <p class="w-note">الأحجام تقريبية. عرض الكون المرصود نحو 93 مليار سنة ضوئية؛ وما وراءه لا يعلمه أحد.</p>
+</article>
+
+<article class="widget reveal" id="w-dials">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><div><h2>أدِر مقابض الكون</h2><p>أربعة من الأرقام التي تجعل الكون صالحًا للحياة. حرّكها وانظر ماذا يحدث — ثم حاول أن تجد إعدادًا آخر يصلح.</p></div></div>
+  <div class="dials">
+    <div>
+      <div class="dial"><div class="dial-top"><label for="r-strong">القوة النووية القوية</label><span class="dial-val" id="v-strong"></span></div><input type="range" id="r-strong" min="-10" max="10" step="0.1" value="0"><div class="dial-win"><i id="win-strong"></i></div><small>تربط البروتونات والنيوترونات. تغيير بنحو 0.5% يُفسد إنتاج الكربون أو الأكسجين في النجوم.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-em">الكهرومغناطيسية</label><span class="dial-val" id="v-em"></span></div><input type="range" id="r-em" min="-20" max="20" step="0.1" value="0"><div class="dial-win"><i id="win-em"></i></div><small>تشكّل الذرّات والكيمياء. تغيير بنحو 4% يختلّ به توازن الكربون والأكسجين.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-de">الطاقة المظلمة (× القيمة المرصودة)</label><span class="dial-val" id="v-de"></span></div><input type="range" id="r-de" min="-2" max="4" step="0.01" value="0"><div class="dial-win"><i id="win-de"></i></div><small>تدفع تمدّد الكون. فوق نحو 100 ضعف قيمتها اليوم لا تتشكّل المجرّات. تتوقّع النظرية الكمّية الساذجة نحو 10¹²⁰ ضعفًا — وهذا المقبض لا يغطّي إلا ست رُتَب من 120.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-ex">معدّل التمدّد المبكّر</label><span class="dial-val" id="v-ex"></span></div><input type="range" id="r-ex" min="-1" max="1" step="0.005" value="0"><div class="dial-win"><i id="win-ex"></i></div><small>مدى قرب دفعة الانفجار العظيم من القيمة الحرجة بعد ثانية. النافذة نحو جزء من 10¹⁷.</small></div>
+      <div class="row-btns"><button type="button" class="btn btn-ghost sm" id="dReset"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.300 5.600"/><path d="M20 4v7h-7"/></svg><span>كوننا</span></button><button type="button" class="btn btn-ghost sm" id="dRandom">كونٌ عشوائي</button></div>
+    </div>
+    <div><div class="universe"><canvas id="uniCanvas" aria-hidden="true"></canvas></div><div class="verdict ok" id="verdict" aria-live="polite"></div></div>
+  </div>
+  <p class="w-note">يدلّ الشريط الأخضر تحت كل مقبض على نافذة الصلاحية للحياة التقريبية، من المصادر المنشورة في مقال «الضبط الدقيق». هذه لعبة مبسّطة: الأكوان الحقيقية فيها متغيّرات أكثر، والضبط الدقيق محلُّ نقاش — راجع الملاحظات الصادقة في ذلك المقال.</p>
+</article>
+
+<article class="widget reveal" id="w-chain">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500" stroke-dasharray="2 2"/><path d="M7.500 12h2M14.500 12h2"/></svg><div><h2>وقبل ذلك؟</h2><p>اتبع سلسلة الأسباب إلى الوراء، حلقةً حلقة.</p></div></div>
+  <div class="chain" id="chain" aria-live="polite"></div>
+  <p class="chain-msg" id="chainMsg"></p>
+  <div class="row-btns" style="justify-content:center"><button type="button" class="btn btn-gold" id="chainBtn">…وما الذي سبّب ذلك؟</button><button type="button" class="btn btn-gold" id="chainReveal" hidden>كيف يجب أن تكون الحلقة الأولى؟</button><button type="button" class="btn btn-ghost sm" id="chainReset"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.300 5.600"/><path d="M20 4v7h-7"/></svg><span>ابدأ من جديد</span></button></div>
+  <div id="chainAttrs" hidden><div class="callout callout-note"><div class="callout-h"><span>كيف يجب أن تكون الحلقة الأولى</span></div><ul><li><strong>غير مسبَّبة</strong> — لا تعتمد على شيء آخر.</li><li><strong>خارج الزمان والمكان</strong> — فقد أنتجت الزمان والمكان، فلا تكون داخلهما.</li><li><strong>غير مادّية</strong> — فقد أنتجت المادة والطاقة.</li><li><strong>عظيمة القدرة</strong> — فقد أوجدت كونًا كاملًا.</li><li><strong>قادرة على الاختيار</strong> — فسببٌ خارج الزمان، أثره له <em>لحظة أولى</em>، أقرب إلى إرادة منه إلى آلية.</li></ul><p>وهذا بعيدٌ جدًّا عن «لا أحد» — وليس بعيدًا عمّا يعنيه الناس في مختلف التقاليد بكلمة «الله». ويسأل بقية الطريق: أيّ خالق؟ وهل تكلّم؟</p></div></div>
+  <p class="w-note">سلسلة لا نهائية من الأشياء المعتمِدة على غيرها لا تفسّر نفسها أبدًا — كقطارٍ لا نهاية لعرباته بلا قاطرة.</p>
+</article>
+
+<article class="widget reveal" id="w-silence">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/><path d="m17 4 .8 1.700 1.700.8-1.700.8L17 9l-.8-1.700L14.500 6.500l1.700-.8z"/></svg><div><h2>دقيقة تحت السماء</h2><p>ستّون ثانية. بلا هاتف، بلا ضجيج. السؤال فقط.</p></div></div>
+  <div class="silence">
+    <div class="breath"><span class="breath-r"></span><span class="breath-r"></span><span class="breath-r"></span><div class="breath-c" id="breathC"></div><div class="breath-t" id="breathT">&bull;</div></div>
+    <p class="silence-msg" id="silenceMsg" aria-live="polite"><strong>جاهزٌ متى شئت.</strong>اختر مكانًا هادئًا. وإن استطعتَ فانظر إلى السماء — أو أغمض عينيك.</p>
+    <button type="button" class="btn btn-gold lg" id="silenceBtn"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.500v15l12-7.500z"/></svg><span>ابدأ</span></button>
+    <div id="silenceEnd" hidden style="margin-top:1.6rem"><a class="btn btn-ghost" href="next.html">خُذ خطوةً تالية هادئة</a></div>
+  </div>
+  <p class="w-note">لا شيء يُسجَّل. ليست هناك نتيجة خاطئة.</p>
+</article>
+
+</div></section>
+
+</main>
