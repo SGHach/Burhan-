@@ -1,0 +1,130 @@
+# Builds the apps. Runs only when started by hand (Actions → "Build apps" → Run workflow)
+# or when a version tag such as v1.0.1 is pushed; a tag also creates a GitHub Release with the files.
+name: Build apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: Also check the iOS project compiles (uses a macOS runner)
+        type: boolean
+        default: false
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/build.mjs && node scripts/check.mjs
+      - run: cd site && zip -qr ../Burhan-website.zip .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: Burhan-website.zip
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node scripts/build.mjs && npx cap sync android
+      # A debug APK installs on any Android phone ("install unknown apps" must be allowed).
+      # Store releases need a signing key: see README, "Android release".
+      - run: cd android && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Burhan-android-debug.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: Burhan-android-debug.apk
+
+  ios:
+    needs: web
+    if: startsWith(github.ref, 'refs/tags/') || inputs.ios
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/build.mjs && npx cap sync ios
+      # Compiles for the simulator without signing. A real iPhone build needs an Apple Developer account.
+      - run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build
+
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+          - os: macos-latest
+            target: --mac
+          - os: ubuntu-latest
+            target: --linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false' # unsigned builds; see README to sign them
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+        working-directory: desktop
+      - run: node ../scripts/build.mjs && node copy-web.mjs && npx electron-builder ${{ matrix.target }} --publish never
+        working-directory: desktop
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ runner.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.zip
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [web, android, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: files/*
+          generate_release_notes: true

@@ -1,0 +1,57 @@
+<!--
+title: Das Labor · Burhan
+description: Vier kleine Erfahrungen, damit die Argumente nicht nur im Kopf ankommen.
+bodyClass: page-lab labpage
+scripts: lab
+-->
+<main id="main" tabindex="-1">
+<section class="phero"><div class="wrap"><div class="kicker">Nicht nur lesen. Spüren.</div><h1>Das Labor</h1><p class="lead">Vier kleine Erfahrungen, damit die Argumente nicht nur im Kopf ankommen.</p></div></section>
+<section class="sec tight"><div class="wrap narrow2 labgrid">
+
+<article class="widget reveal" id="w-scale">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><h2>Von einem Proton bis zum Rand von allem</h2><p>Schiebe durch 42 Größenordnungen. Jede Stufe ist zehnmal größer.</p></div></div>
+  <div class="scale-stage"><canvas id="scaleCanvas" aria-hidden="true"></canvas></div>
+  <div class="scale-read"><div class="scale-exp" id="scaleExp">10<sup>0</sup> <small>m</small></div><div class="scale-name"><span id="scaleName"></span><small id="scaleDesc"></small></div></div>
+  <input type="range" id="scaleRange" min="-15" max="27" step="0.01" value="0" aria-label="Zoomstufe">
+  <div class="row-btns"><button type="button" class="btn btn-gold sm" id="scalePlay"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.500v15l12-7.500z"/></svg><span>Abspielen</span></button><button type="button" class="btn btn-ghost sm" id="scaleHuman">Zurück zur menschlichen Größe</button></div>
+  <p class="w-note">Größen sind ungefähr. Das sichtbare Universum ist etwa 93 Milliarden Lichtjahre breit; was dahinter liegt, weiß niemand.</p>
+</article>
+
+<article class="widget reveal" id="w-dials">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><div><h2>Dreh an den Reglern des Universums</h2><p>Vier der Zahlen, die einen lebensfreundlichen Kosmos ausmachen. Verstelle sie, sieh, was geschieht — und versuche dann, eine andere Einstellung zu finden, die funktioniert.</p></div></div>
+  <div class="dials">
+    <div>
+      <div class="dial"><div class="dial-top"><label for="r-strong">Starke Kernkraft</label><span class="dial-val" id="v-strong"></span></div><input type="range" id="r-strong" min="-10" max="10" step="0.1" value="0"><div class="dial-win"><i id="win-strong"></i></div><small>Bindet Protonen und Neutronen. Eine Änderung um etwa 0,5 % ruiniert die Kohlenstoff- oder Sauerstoffproduktion in Sternen.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-em">Elektromagnetismus</label><span class="dial-val" id="v-em"></span></div><input type="range" id="r-em" min="-20" max="20" step="0.1" value="0"><div class="dial-win"><i id="win-em"></i></div><small>Prägt Atome und Chemie. Eine Änderung um etwa 4 % stört das Kohlenstoff-Sauerstoff-Gleichgewicht.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-de">Dunkle Energie (× beobachteter Wert)</label><span class="dial-val" id="v-de"></span></div><input type="range" id="r-de" min="-2" max="4" step="0.01" value="0"><div class="dial-win"><i id="win-de"></i></div><small>Treibt die kosmische Expansion an. Jenseits von ~100× des heutigen Werts können sich keine Galaxien bilden. Die naive Quantentheorie sagt etwa 10¹²⁰× voraus — dieser Regler deckt nur sechs dieser 120 Größenordnungen ab.</small></div>
+      <div class="dial"><div class="dial-top"><label for="r-ex">Frühe Expansionsrate</label><span class="dial-val" id="v-ex"></span></div><input type="range" id="r-ex" min="-1" max="1" step="0.005" value="0"><div class="dial-win"><i id="win-ex"></i></div><small>Wie genau der Schub des Urknalls eine Sekunde danach dem kritischen Wert entsprach. Das Fenster beträgt etwa einen Teil in 10¹⁷.</small></div>
+      <div class="row-btns"><button type="button" class="btn btn-ghost sm" id="dReset"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.300 5.600"/><path d="M20 4v7h-7"/></svg><span>Unser Universum</span></button><button type="button" class="btn btn-ghost sm" id="dRandom">Zufälliges Universum</button></div>
+    </div>
+    <div><div class="universe"><canvas id="uniCanvas" aria-hidden="true"></canvas></div><div class="verdict ok" id="verdict" aria-live="polite"></div></div>
+  </div>
+  <p class="w-note">Der grüne Balken unter jedem Regler zeigt das ungefähre lebensermöglichende Fenster, nach den im Artikel zur Feinabstimmung genannten Quellen. Das ist ein vereinfachtes Spielzeug: Echte Universen haben viel mehr Variablen, und die Feinabstimmung ist umstritten — siehe die ehrlichen Anmerkungen in jenem Artikel.</p>
+</article>
+
+<article class="widget reveal" id="w-chain">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500" stroke-dasharray="2 2"/><path d="M7.500 12h2M14.500 12h2"/></svg><div><h2>Und davor?</h2><p>Folge einer Kette von Ursachen zurück, Glied für Glied.</p></div></div>
+  <div class="chain" id="chain" aria-live="polite"></div>
+  <p class="chain-msg" id="chainMsg"></p>
+  <div class="row-btns" style="justify-content:center"><button type="button" class="btn btn-gold" id="chainBtn">… und was hat das verursacht?</button><button type="button" class="btn btn-gold" id="chainReveal" hidden>Wie müsste das erste Glied sein?</button><button type="button" class="btn btn-ghost sm" id="chainReset"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.300 5.600"/><path d="M20 4v7h-7"/></svg><span>Neu beginnen</span></button></div>
+  <div id="chainAttrs" hidden><div class="callout callout-note"><div class="callout-h"><span>Wie das erste Glied sein muss</span></div><ul><li><strong>Unverursacht</strong> — es hängt von nichts anderem ab.</li><li><strong>Zeitlos und raumlos</strong> — es brachte Zeit und Raum hervor, kann also nicht in ihnen sein.</li><li><strong>Immateriell</strong> — es brachte Materie und Energie hervor.</li><li><strong>Unermesslich mächtig</strong> — es rief ein ganzes Universum ins Dasein.</li><li><strong>Zur Wahl fähig</strong> — eine zeitlose Ursache, deren Wirkung einen <em>ersten Augenblick</em> hat, wirkt wie ein Wille, nicht wie ein Mechanismus.</li></ul><p>Das ist weit entfernt von „niemand“ — und nicht weit von dem, was Menschen in vielen Traditionen mit „Gott“ meinen. Der Rest der Reise fragt: Welcher Schöpfer, und hat Er gesprochen?</p></div></div>
+  <p class="w-note">Eine unendliche Kette abhängiger Dinge erklärt sich nie selbst — wie eine endlose Reihe von Waggons ohne Lokomotive.</p>
+</article>
+
+<article class="widget reveal" id="w-silence">
+  <div class="widget-h"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/><path d="m17 4 .8 1.700 1.700.8-1.700.8L17 9l-.8-1.700L14.500 6.500l1.700-.8z"/></svg><div><h2>Eine Minute unter dem Himmel</h2><p>Sechzig Sekunden. Kein Handy, kein Lärm. Nur die Frage.</p></div></div>
+  <div class="silence">
+    <div class="breath"><span class="breath-r"></span><span class="breath-r"></span><span class="breath-r"></span><div class="breath-c" id="breathC"></div><div class="breath-t" id="breathT">&bull;</div></div>
+    <p class="silence-msg" id="silenceMsg" aria-live="polite"><strong>Bereit, wenn du es bist.</strong>Such dir einen ruhigen Platz. Wenn möglich, schau in den Himmel — oder schließ die Augen.</p>
+    <button type="button" class="btn btn-gold lg" id="silenceBtn"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.500v15l12-7.500z"/></svg><span>Beginnen</span></button>
+    <div id="silenceEnd" hidden style="margin-top:1.6rem"><a class="btn btn-ghost" href="next.html">Einen ruhigen nächsten Schritt gehen</a></div>
+  </div>
+  <p class="w-note">Nichts wird aufgezeichnet. Es gibt kein falsches Ergebnis.</p>
+</article>
+
+</div></section>
+
+</main>
